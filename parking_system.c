@@ -34,13 +34,13 @@
 
 /* ---------------- Other settings ---------------- */
 #define PLATE_LEN 15
-#define NAME_LEN 30
+#define NAME_LEN 50
 #define MAX_PASSES 500
 #define ADMIN_PASSWORD "Parking321@"
 
 #define DATA_FILE "parking_data.txt"
 
-/* Results of passStatus() */
+/* passStatus */
 #define PASS_NONE 0
 #define PASS_VALID 1
 #define PASS_EXPIRED 2
@@ -56,10 +56,10 @@ typedef struct
 
 typedef struct
 {
-    int slotNo;      /* 1 to 300 */
-    int category;    /* SLOT_NORMAL_TWO / SLOT_NORMAL_FOUR / SLOT_RESERVED */
-    int isOccupied;  /* 0 = free, 1 = occupied */
-    Vehicle vehicle; /* valid only when isOccupied is 1 */
+    int slotNo;      
+    int category;    
+    int isOccupied;  
+    Vehicle vehicle; 
 } Slot;
 
 typedef struct
@@ -68,17 +68,17 @@ typedef struct
     char ownerName[NAME_LEN];
     int type;
     time_t startDate;
-    time_t expiryDate; /* startDate + PASS_DAYS days */
-    int active;        /* 0 = cancelled */
+    time_t expiryDate; 
+    int active;        
 } MonthlyPass;
 
 typedef struct
 {
-    char date[11];     /* "DD-MM-YYYY" */
-    int vehiclesToday; /* vehicles parked today */
-    int hourlyAmount;  /* rupees collected from hourly fees today */
+    char date[11];     
+    int vehiclesToday; 
+    int hourlyAmount;  
     int passesSoldToday;
-    int passAmount;    /* rupees collected from pass sales today */
+    int passAmount;   
 } DailyRecord;
 
 /* ---------------- Global Variables ---------------- */
@@ -100,7 +100,7 @@ void resetDailyIfNewDay(void);
 
 int findFreeSlot(int type, int isPassHolder);
 int minutesParked(time_t entry, time_t exitTime);
-int calcFee(int type, int minutes);
+int calcFee(int type, int minutes);5nb4 
 void vehicleEntry(void);
 void vehicleExit(void);
 void searchVehicle(void);
